@@ -92,12 +92,6 @@ var kvName = environment == "local" ? "dev" : environment;
 // Load all secrets from Key Vault, then remap only the legacy keys this app expects.
 builder.Configuration.AddUniOldKeyvault(appPathPrefix, "platform", kvName, credentials);
 
-var keyVaultRemappedSettings = new Dictionary<string, string?>();
-var cosmosMasterKey = builder.Configuration[$"uni-devops-{kvName}-cosmos-access-key"];
-if (!string.IsNullOrWhiteSpace(cosmosMasterKey))
-    keyVaultRemappedSettings["CosmosStore:ConnectionString"] = $"AccountEndpoint=https://uni-devops-{kvName}-cosmos.documents.azure.com:443/;AccountKey={cosmosMasterKey}";
-
-if (keyVaultRemappedSettings.Count > 0) builder.Configuration.AddInMemoryCollection(keyVaultRemappedSettings);
 // this is what the bot is communicating on
 builder.Services.AddHttpClient(typeof(RestChannelServiceClientFactory).FullName!).AddHttpMessageHandler<RequestAndResponseLoggerHandler>();
 
@@ -157,21 +151,14 @@ builder.Services.AddHostedService<TeamsCardEventsTopicInitializerBackgroundServi
 
 builder.Services.Configure<CosmosOptions>(builder.Configuration.GetSection(CosmosOptions.SectionName));
 
-builder.Services.AddSingleton(_ =>
-{
-    var connectionString = builder.Configuration["CosmosStore:ConnectionString"] ?? throw new NoNullAllowedException("CosmosStore connection string is required");
-    return new CosmosClient(connectionString,
-        new()
-        {
-            HttpClientFactory = () => new(new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(5) }, false),
-            SerializerOptions = new()
-            {
-                Indented = true,
-                IgnoreNullValues = true,
-                PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase
-            }
-        });
-});
+// the shared client re-reads the key from Key Vault when it rotates
+builder.Services.AddSingleton(_ => builder.Configuration.GetUniCosmosClient("devops", kvName, options =>
+    options.SerializerOptions = new()
+    {
+        Indented = true,
+        IgnoreNullValues = true,
+        PropertyNamingPolicy = CosmosPropertyNamingPolicy.CamelCase
+    }));
 builder.Services.AddSingleton<ICosmosMessageStore, CosmosMessageStore>();
 builder.Services.AddHealthChecks();
 builder.Services.AddAgentAspNetAuthentication(builder.Configuration);
