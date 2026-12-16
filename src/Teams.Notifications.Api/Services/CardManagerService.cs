@@ -16,6 +16,7 @@ public sealed class CardManagerService(IChannelAdapter adapter, ITeamsManagerSer
             await teamsManagerService.CheckOrInstallBotIsInTeam(teamId, token);
             var channelId = await teamsManagerService.GetChannelIdAsync(teamId, channelName, token);
             var conversationReference = GetConversationReference(channelId);
+            var stored = await cosmosMessageStore.FindMessageByUniqueId(uniqueId, token);
 
             if (stored is null)
             {
