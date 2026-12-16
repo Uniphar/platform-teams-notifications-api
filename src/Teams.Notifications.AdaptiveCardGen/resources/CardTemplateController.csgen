@@ -5,6 +5,8 @@
 namespace Teams.Notifications.Api.Controllers;
 
 [ApiController]
+// Forces string error messages (BadRequest(ex.Message)) to be serialized as JSON, matching what the generated clients expect
+[Produces("application/json")]
 [Authorize(Policy = "Teams.Notifications.Api.Writer", AuthenticationSchemes = "NotificationScheme")]
 public class {{name}}Controller : ControllerBase
 {
