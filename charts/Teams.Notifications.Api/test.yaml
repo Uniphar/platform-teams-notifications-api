@@ -1,5 +1,5 @@
 environment: test
-platformHostname: platform.test.uniphar.ie
+platformDomain: test.uniphar.ie
 env:
   ASPNETCORE_ENVIRONMENT: "test"
   AZURE_ENTRA_EXTERNAL_TENANT_ID: "91550823-f8b0-4d7c-b7f4-e6d8efc88d71"

@@ -1,5 +1,5 @@
 environment: dev
-platformHostname: platform.dev.uniphar.ie
+platformDomain: dev.uniphar.ie
 
 env:
   ASPNETCORE_ENVIRONMENT: "dev"

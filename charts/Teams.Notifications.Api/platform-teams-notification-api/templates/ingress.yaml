@@ -15,7 +15,7 @@ metadata:
   name: {{ $name }}-platform
 spec:
   isPrivate: true
-  hostname: {{ .Values.platformHostname }}
+  hostname: platform-{{ .Values.regionShortCode }}.{{ .Values.platformDomain }}
   serviceName: {{ $name }}-srv
   servicePort: 80
   urlPrefix: {{ .Values.appPath }}
