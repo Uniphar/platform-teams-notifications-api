@@ -152,8 +152,9 @@ builder.Services.AddHostedService<TeamsCardEventsTopicInitializerBackgroundServi
 builder.Services.Configure<CosmosOptions>(builder.Configuration.GetSection(CosmosOptions.SectionName));
 
 // the shared client re-reads the key from Key Vault when it rotates
-builder.Services.AddSingleton(_ => builder.Configuration.GetUniCosmosClient("devops", kvName, options =>
-    options.SerializerOptions = new()
+builder.Services.AddSingleton(_ => builder.Configuration.GetUniCosmosClient("devops",
+    kvName,
+    options => options.SerializerOptions = new()
     {
         Indented = true,
         IgnoreNullValues = true,
