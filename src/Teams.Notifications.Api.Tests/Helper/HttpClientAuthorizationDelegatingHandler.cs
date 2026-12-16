@@ -16,6 +16,16 @@ internal sealed class HttpClientAuthorizationDelegatingHandler : DelegatingHandl
     {
         var token = await _credential.GetTokenAsync(new([_scope]), cancellationToken);
         request.Headers.Authorization = new("Bearer", token.Token);
-        return await base.SendAsync(request, cancellationToken);
+        var response = await base.SendAsync(request, cancellationToken);
+        if (!response.IsSuccessStatusCode) await LogFailureAsync(request, response, cancellationToken);
+        return response;
+    }
+
+    // The generated client hides the body when it can't deserialize an error response, so log it here.
+    private static async Task LogFailureAsync(HttpRequestMessage request, HttpResponseMessage response, CancellationToken cancellationToken)
+    {
+        await response.Content.LoadIntoBufferAsync(cancellationToken);
+        var body = await response.Content.ReadAsStringAsync(cancellationToken);
+        Console.WriteLine($"HTTP {(int)response.StatusCode} {response.ReasonPhrase} for {request.Method} {request.RequestUri}{Environment.NewLine}Response body: {(string.IsNullOrWhiteSpace(body) ? "<empty>" : body)}");
     }
 }
