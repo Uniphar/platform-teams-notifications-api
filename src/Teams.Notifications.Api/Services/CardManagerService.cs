@@ -1,4 +1,4 @@
-using AdaptiveCard = AdaptiveCards.AdaptiveCard;
+﻿using AdaptiveCard = AdaptiveCards.AdaptiveCard;
 
 namespace Teams.Notifications.Api.Services;
 
@@ -16,7 +16,6 @@ public sealed class CardManagerService(IChannelAdapter adapter, ITeamsManagerSer
             await teamsManagerService.CheckOrInstallBotIsInTeam(teamId, token);
             var channelId = await teamsManagerService.GetChannelIdAsync(teamId, channelName, token);
             var conversationReference = GetConversationReference(channelId);
-            var stored = await cosmosMessageStore.FindMessageByUniqueId(uniqueId, token);
 
             if (stored is null)
             {
@@ -560,6 +559,6 @@ public sealed class CardManagerService(IChannelAdapter adapter, ITeamsManagerSer
             ServiceUrl = $"https://smba.trafficmanager.net/emea/{_tenantId}",
             Conversation = new(id: channelId),
             ActivityId = channelId,
-            Agent = new(agenticAppId: _clientId)
+            Agent = new(_clientId, agenticAppId: _clientId)
         };
 }
