@@ -50,7 +50,7 @@ The pending apps you can find in `https://admin.teams.microsoft.com/policies/man
 
 ### Where to find stuff
 
-`https://api.dev.uniphar.ie/platform-teams-notification-api/swagger` for the swagger page (change dev to the right env)
+`https://platform.dev.uniphar.ie/platform-teams-notification-api/swagger` for the swagger page (change dev to the right env)
 
 ### Easy formatting
 
