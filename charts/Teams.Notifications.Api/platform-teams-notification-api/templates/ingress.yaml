@@ -2,16 +2,6 @@
 apiVersion: ingress.uniphar.ie/v1
 kind: AbstractIngress
 metadata:
-  name: {{ $name }}
-spec:
-  isPrivate: true
-  serviceName: {{ $name }}-srv
-  servicePort: 80
-  urlPrefix: {{ .Values.appPath }}
----
-apiVersion: ingress.uniphar.ie/v1
-kind: AbstractIngress
-metadata:
   name: {{ $name }}-platform
 spec:
   isPrivate: true
