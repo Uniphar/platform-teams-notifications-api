@@ -54,7 +54,7 @@ public sealed class TeamsNotificationApiIntegrationTests
         var httpClient = new HttpClient(customHandler)
         {
             // if prod no .prod in the URL
-            BaseAddress = new($"https://api.{env}.uniphar.ie/".Replace(".prod", ""))
+            BaseAddress = new($"https://platform.{env}.uniphar.ie/".Replace(".prod", ""))
         };
 
         _client = new(httpClient);

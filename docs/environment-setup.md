@@ -44,7 +44,7 @@ az deployment group create \
     botName="platform-teams-notification-api-${ENVIRONMENT}-bot" \
     teamsBotAppId="$BOT_APP_ID" \
     environment="$ENVIRONMENT" \
-    endpoint="https://api.${ENVIRONMENT}.uniphar.ie/platform-teams-notification-api/api/messages" \
+    endpoint="https://platform.${ENVIRONMENT}.uniphar.ie/platform-teams-notification-api/api/messages" \
     logAnalyticsWorkspaceId="$LOG_ANALYTICS_ID"
 ```
 
