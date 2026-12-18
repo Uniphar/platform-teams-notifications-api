@@ -106,7 +106,7 @@ var environmentSuffix = environment == "prod" ? string.Empty : $".{environment}"
 
 if (environment == "local") environmentSuffix = ".dev";
 
-var apiUrl = new Uri($"https://api{environmentSuffix}.uniphar.ie/");
+var apiUrl = new Uri($"https://platform{environmentSuffix}.uniphar.ie/");
 
 
 builder.Services.AddHttpClient();
