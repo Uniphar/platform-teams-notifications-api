@@ -137,15 +137,13 @@ internal static class AspNetExtensions
         var signingKeyValidator = tokenValidationParameters.IssuerSigningKeyValidator;
         if (signingKeyValidator is not null)
         {
-            tokenValidationParameters.IssuerSigningKeyValidator = (securityKey, token, validationParameters) =>
-                IsBotFrameworkToken(token) || signingKeyValidator(securityKey, token, validationParameters);
+            tokenValidationParameters.IssuerSigningKeyValidator = (securityKey, token, validationParameters) => IsBotFrameworkToken(token) || signingKeyValidator(securityKey, token, validationParameters);
         }
 
         var signingKeyValidatorUsingConfiguration = tokenValidationParameters.IssuerSigningKeyValidatorUsingConfiguration;
         if (signingKeyValidatorUsingConfiguration is not null)
         {
-            tokenValidationParameters.IssuerSigningKeyValidatorUsingConfiguration = (securityKey, token, configuration, validationParameters) =>
-                IsBotFrameworkToken(token) || signingKeyValidatorUsingConfiguration(securityKey, token, configuration, validationParameters);
+            tokenValidationParameters.IssuerSigningKeyValidatorUsingConfiguration = (securityKey, token, configuration, validationParameters) => IsBotFrameworkToken(token) || signingKeyValidatorUsingConfiguration(securityKey, token, configuration, validationParameters);
         }
     }
 

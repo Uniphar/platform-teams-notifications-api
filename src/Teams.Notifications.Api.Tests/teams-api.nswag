@@ -4,7 +4,7 @@
   "documentGenerator": {
     "fromDocument": {
       "json": "",
-      "url": "https://api.dev.uniphar.ie/platform-teams-notification-api/swagger/v1/openapi.json",
+      "url": "https://platform.dev.uniphar.ie/platform-teams-notification-api/swagger/v1/openapi.json",
       "output": null,
       "newLineBehavior": "Auto"
     }

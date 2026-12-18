@@ -129,6 +129,7 @@ jobs:
           -i
           -f ${{ inputs.environment }}.yaml
           --set reason="Upgrade to $APPLICATION_VERSION"
+          --set-string regionShortCode="${{ inputs.regionShortCode }}"
           --set-string AKSClusterServiceAccountClientId="$AKS_CLUSTER_SERVICE_ACCOUNT_CLIENT_ID"
           --set-string AzureEntraExternalTenantId="$AZURE_ENTRA_EXTERNAL_TENANT_ID"
           -n platform-teams-notification-api

@@ -106,7 +106,7 @@ var environmentSuffix = environment == "prod" ? string.Empty : $".{environment}"
 
 if (environment == "local") environmentSuffix = ".dev";
 
-var apiUrl = new Uri($"https://api{environmentSuffix}.uniphar.ie/");
+var apiUrl = new Uri($"https://platform{environmentSuffix}.uniphar.ie/");
 
 
 builder.Services.AddHttpClient();
@@ -152,8 +152,9 @@ builder.Services.AddHostedService<TeamsCardEventsTopicInitializerBackgroundServi
 builder.Services.Configure<CosmosOptions>(builder.Configuration.GetSection(CosmosOptions.SectionName));
 
 // the shared client re-reads the key from Key Vault when it rotates
-builder.Services.AddSingleton(_ => builder.Configuration.GetUniCosmosClient("devops", kvName, options =>
-    options.SerializerOptions = new()
+builder.Services.AddSingleton(_ => builder.Configuration.GetUniCosmosClient("devops",
+    kvName,
+    options => options.SerializerOptions = new()
     {
         Indented = true,
         IgnoreNullValues = true,

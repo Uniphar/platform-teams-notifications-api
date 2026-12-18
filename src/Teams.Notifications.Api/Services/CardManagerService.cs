@@ -1,4 +1,4 @@
-using AdaptiveCard = AdaptiveCards.AdaptiveCard;
+﻿using AdaptiveCard = AdaptiveCards.AdaptiveCard;
 
 namespace Teams.Notifications.Api.Services;
 
@@ -560,6 +560,8 @@ public sealed class CardManagerService(IChannelAdapter adapter, ITeamsManagerSer
             ServiceUrl = $"https://smba.trafficmanager.net/emea/{_tenantId}",
             Conversation = new(id: channelId),
             ActivityId = channelId,
-            Agent = new(agenticAppId: _clientId)
+            Agent = new(_clientId, agenticAppId: _clientId),
+            // The SDK validates User.Id on proactive messages; channel posts have no real user, so reuse the conversation id
+            User = new(channelId)
         };
 }

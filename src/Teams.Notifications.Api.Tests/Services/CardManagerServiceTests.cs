@@ -200,6 +200,24 @@ public class CardManagerServiceTests
     }
 
     [TestMethod]
+    public void GetConversationReference_PopulatesAllIdsRequiredByTheAgentsSdk()
+    {
+        // Arrange
+        var service = CreateService();
+        var method = typeof(CardManagerService).GetMethod("GetConversationReference", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        // Act
+        var reference = (ConversationReference)method!.Invoke(service, ["channel-id"])!;
+
+        // Assert
+        Assert.IsFalse(string.IsNullOrWhiteSpace(reference.ChannelId?.ToString()));
+        Assert.IsFalse(string.IsNullOrWhiteSpace(reference.ServiceUrl));
+        Assert.IsFalse(string.IsNullOrWhiteSpace(reference.Conversation?.Id));
+        Assert.IsFalse(string.IsNullOrWhiteSpace(reference.Agent?.Id));
+        Assert.IsFalse(string.IsNullOrWhiteSpace(reference.User?.Id));
+    }
+
+    [TestMethod]
     public void ResolveMessageId_ReturnsFallback_WhenCandidateIsMissing()
     {
         // Arrange
